@@ -1,0 +1,48 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: flipkart
+      POSTGRES_PASSWORD: flipkart_local
+      POSTGRES_DB: flipkart
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - phase1-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flipkart -d flipkart"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+  backend:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: ${COMPOSE_DATABASE_URL:-postgresql+psycopg://flipkart:flipkart_local@postgres:5432/flipkart}
+      CHECKPOINT_DATABASE_URL: ${COMPOSE_CHECKPOINT_DATABASE_URL:-postgresql://flipkart:flipkart_local@postgres:5432/flipkart}
+      REDIS_URL: ${COMPOSE_REDIS_URL:-redis://redis:6379/0}
+      BROWSER_ORIGIN: ${COMPOSE_BROWSER_ORIGIN:-http://localhost:4321}
+      SESSION_SECURE_COOKIE: ${COMPOSE_SECURE_COOKIE:-false}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  frontend:
+    build: ./frontend-astro
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:4321:80"
+volumes:
+  phase1-postgres:

@@ -1,35 +1,29 @@
-# Environments
+# Secrets & local environment
 .env
-.venv/
-env/
-venv/
-ENV/
+.env.*
+!.env.example
 
 # Python
+.venv/
+venv/
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
-pip-log.txt
-pip-delete-this-directory.txt
-.toast
-.build
-.hypothesis/
+*.py[cod]
 .pytest_cache/
-.mypy_cache/
 
-# Node
+# Local databases, caches & generated catalogs
+*.sqlite3
+*.db
+*.log
+catalog.json
+
+# Frontend build & dependencies
+frontend-astro/node_modules/
+frontend-astro/dist/
+frontend-astro/.astro/
 node_modules/
-dist/
-.npm
-.eslintcache
 
-# Project Specific
-backend/data/*.json
-!backend/data/processed/
-backend/data/sessions_v2.db
-
-# OS files
+# OS & editor junk
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/

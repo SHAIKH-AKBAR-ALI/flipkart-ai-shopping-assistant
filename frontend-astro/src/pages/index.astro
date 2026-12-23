@@ -1,149 +1,1048 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import SiteFooter from '../components/SiteFooter.astro';
-
-const faqs = [
-  {
-    q: 'What can I actually ask?',
-    a: 'Anything you would ask a knowledgeable friend before buying: "best laptop under 60k for coding", "which of these has a better camera", "compare the first two", or "book the Samsung one". Sales, technical, and booking questions each get routed to the agent that handles them best.',
-  },
-  {
-    q: 'Is this a real store? Do orders actually ship?',
-    a: 'No. Flipkart Assist is a portfolio demo, not affiliated with Flipkart. The booking flow is complete — product selection, delivery details, a payment step — but the payment is a mock challenge and the confirmed order exists only inside your session.',
-  },
-  {
-    q: 'Will I be asked for card details?',
-    a: 'Never. The mock payment page asks you to solve a small arithmetic problem instead of entering payment credentials. No card number or UPI ID is ever requested, transmitted, or stored.',
-  },
-  {
-    q: 'How do budget filters work?',
-    a: 'Mention a budget in plain words — "under 50k", "between 20k and 35k", "above 30000" — and every later search in the conversation respects it. Name a new budget that contradicts the old one and the assistant starts fresh from the new range instead of mixing the two.',
-  },
-  {
-    q: 'How do I compare products?',
-    a: 'Tick the compare checkbox on two or three product cards and hit Compare, or just type "compare these". You get a side-by-side table plus a recommendation.',
-  },
-  {
-    q: 'How do I start over or clear my data?',
-    a: 'Click "New conversation" in any chat, or switch to a different category — either one discards the session and starts clean. Closing the tab clears the cached transcript from your browser too.',
-  },
-  {
-    q: 'Where do the answers come from?',
-    a: 'A retrieval pipeline searches a catalog of real product listings (hybrid vector + keyword search, reranked to the top four matches), and a language model writes the reply from what was found. When the catalog runs dry, external product APIs fill in live specs and prices.',
-  },
-];
-
-const categories = [
-  { slug: 'laptops', label: 'Laptops', blurb: 'Power for work, code, and everything after' },
-  { slug: 'mobiles', label: 'Mobiles', blurb: 'Cameras, chipsets, and everyday carry' },
-  { slug: 'tvs', label: 'TVs', blurb: 'Screens built for movie night' },
-  { slug: 'refrigerators', label: 'Refrigerators', blurb: 'Cool, quiet, and built to last' },
-  { slug: 'smart-watches', label: 'Smart Watches', blurb: 'Fitness and notifications on your wrist' },
-  { slug: 'washing-machines', label: 'Washing Machines', blurb: 'Laundry day, simplified' },
-];
 ---
 
-<Layout title="Flipkart Assist — Shop with an expert, not a search bar">
-	<main class="mx-auto flex min-h-screen max-w-5xl flex-col px-6 py-16 sm:py-24">
-		<header class="mb-16 max-w-2xl">
-			<p class="mb-4 font-body text-sm font-medium uppercase tracking-widest text-coral">
-				Flipkart Assist
-			</p>
-			<h1 class="font-display text-4xl leading-tight text-ink sm:text-5xl">
-				Shop like you've got a friend who knows the specs.
-			</h1>
-			<p class="mt-5 text-lg leading-relaxed text-ink-soft">
-				Ask about pricing, compare features, or just say the word and we'll get it booked.
-				Our sales, technical, and booking agents work the conversation together — pick a
-				category to start.
-			</p>
-		</header>
+<Layout title="Flipkart Assist V3 · Smart Shopping Concierge">
+  <div class="relative flex min-h-screen w-full overflow-x-clip bg-cream text-ink">
+    <!-- Mobile backdrop -->
+    <div
+      id="sidebar-backdrop"
+      class="fixed inset-0 z-30 hidden bg-ink/35 backdrop-blur-[2px] transition-opacity md:hidden"
+      aria-hidden="true"
+    ></div>
 
-		<section aria-label="Product categories">
-			<h2 class="mb-6 font-display text-xl text-ink-soft">What are you shopping for?</h2>
-			<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
-				{categories.map((c) => (
-					<a
-						href={`/chat/${c.slug}`}
-						data-category-card
-						class="category-card group rounded-2xl border border-border-soft bg-paper p-6 transition-colors hover:border-coral hover:bg-coral-soft/40"
-					>
-						<h3 class="font-display text-xl text-ink group-hover:text-coral-dark">
-							{c.label}
-						</h3>
-						<p class="mt-2 text-sm text-ink-soft">{c.blurb}</p>
-						<span class="mt-4 inline-block text-sm font-medium text-coral group-hover:translate-x-1 transition-transform">
-							Start chatting →
-						</span>
-					</a>
-				))}
-			</div>
-		</section>
+    <!-- Sidebar Rail -->
+    <aside
+      id="sidebar"
+      aria-label="Chat history"
+      class="fixed inset-y-0 left-0 z-40 flex w-72 max-w-[85vw] -translate-x-full flex-col border-r border-border-soft bg-paper/95 backdrop-blur-md transition-transform duration-300 ease-out md:sticky md:top-0 md:h-screen md:translate-x-0"
+    >
+      <div class="flex items-center justify-between gap-2 border-b border-border-soft px-4 py-3.5">
+        <div class="flex min-w-0 items-center gap-2.5">
+          <div
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-coral text-paper shadow-sm"
+            aria-hidden="true"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.5l-1.9-5.4L5 10.2l5.1-1.9L12 3z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="truncate font-display text-base font-semibold tracking-tight text-ink">Flipkart Assist</span>
+              <span class="rounded-md bg-coral-soft px-1.5 py-0.5 font-mono text-[10px] font-semibold text-coral-dark">V3</span>
+            </div>
+            <p class="truncate text-xs text-ink-soft">Verified catalog &amp; pricing</p>
+          </div>
+        </div>
 
-		<section id="faq" aria-label="Frequently asked questions" class="mt-20">
-			<h2 class="mb-6 font-display text-xl text-ink-soft">Questions people ask first</h2>
-			<div class="divide-y divide-border-soft rounded-2xl border border-border-soft bg-paper">
-				{faqs.map((f) => (
-					<details class="faq-item group px-6 py-4">
-						<summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 font-medium text-ink transition-colors hover:text-coral-dark">
-							{f.q}
-							<span class="faq-marker shrink-0 text-coral transition-transform" aria-hidden="true">+</span>
-						</summary>
-						<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">{f.a}</p>
-					</details>
-				))}
-			</div>
-		</section>
+        <button
+          id="close-sidebar"
+          type="button"
+          aria-label="Close sidebar"
+          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink-soft transition-colors hover:bg-cream-dark hover:text-ink md:hidden"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
 
-		<SiteFooter />
-	</main>
+      <div class="p-3">
+        <button
+          id="new-chat"
+          type="button"
+          disabled
+          class="btn-spell flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-coral px-4 py-2.5 text-sm font-medium text-paper shadow-sm hover:bg-coral-dark disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+          </svg>
+          <span>New chat</span>
+        </button>
+      </div>
 
-	<style>
-		@keyframes card-wiggle {
-			0% { transform: rotate(0deg); }
-			25% { transform: rotate(-1deg); }
-			75% { transform: rotate(1deg); }
-			100% { transform: rotate(0deg); }
-		}
-		.category-card:hover {
-			animation: card-wiggle 0.3s ease;
-		}
-		.category-card.is-clicking {
-			animation: card-click 150ms ease;
-		}
-		@keyframes card-click {
-			0% { transform: scale(1); }
-			50% { transform: scale(0.95); }
-			100% { transform: scale(1); }
-		}
-		.faq-item summary::-webkit-details-marker {
-			display: none;
-		}
-		.faq-item[open] .faq-marker {
-			transform: rotate(45deg);
-		}
-		@media (prefers-reduced-motion: reduce) {
-			.category-card:hover,
-			.category-card.is-clicking {
-				animation: none;
-			}
-			.faq-marker {
-				transition: none;
-			}
-		}
-	</style>
+      <div class="flex items-center justify-between px-4 pb-1.5 pt-1">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-ink-soft">Recent chats</span>
+        <span id="thread-count" class="font-mono text-[11px] text-ink-soft">0</span>
+      </div>
 
-	<script>
-		document.querySelectorAll('[data-category-card]').forEach((card) => {
-			card.addEventListener('click', (e) => {
-				e.preventDefault();
-				if (card.classList.contains('is-clicking')) return;
-				const href = card.getAttribute('href');
-				card.classList.add('is-clicking');
-				setTimeout(() => {
-					window.location.href = href;
-				}, 150);
-			});
-		});
-	</script>
+      <ul id="chat-list" class="soft-scroll flex-1 space-y-1 overflow-y-auto px-2.5 pb-3"></ul>
+
+      <!-- Active Specialist Agents Roster -->
+      <div class="border-t border-border-soft px-3 py-2.5">
+        <div class="mb-2 flex items-center justify-between px-1">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-ink-soft">Specialist Agents</span>
+          <span class="rounded-full bg-coral-soft px-2 py-0.5 font-mono text-[10px] font-semibold text-coral-dark">3 Active</span>
+        </div>
+        <div class="space-y-1.5 text-xs">
+          <div data-agent-card="sales" class="flex items-center justify-between gap-2 rounded-xl border border-border-soft/80 bg-cream/55 px-2.5 py-1.5 transition-all">
+            <div class="min-w-0">
+              <p class="truncate font-medium text-ink">1. Sales Agent</p>
+              <p class="truncate text-[10px] text-ink-soft">Discovery · Budget · Live Prices</p>
+            </div>
+            <span data-agent-dot class="h-2 w-2 shrink-0 rounded-full bg-coral/60" aria-hidden="true"></span>
+          </div>
+          <div data-agent-card="technical" class="flex items-center justify-between gap-2 rounded-xl border border-border-soft/80 bg-cream/55 px-2.5 py-1.5 transition-all">
+            <div class="min-w-0">
+              <p class="truncate font-medium text-ink">2. Technical Agent</p>
+              <p class="truncate text-[10px] text-ink-soft">Specs · Features · Comparisons</p>
+            </div>
+            <span data-agent-dot class="h-2 w-2 shrink-0 rounded-full bg-sage/60" aria-hidden="true"></span>
+          </div>
+          <div data-agent-card="booking" class="flex items-center justify-between gap-2 rounded-xl border border-border-soft/80 bg-cream/55 px-2.5 py-1.5 transition-all">
+            <div class="min-w-0">
+              <p class="truncate font-medium text-ink">3. Booking Agent</p>
+              <p class="truncate text-[10px] text-ink-soft">HITL Safe Mock Orders</p>
+            </div>
+            <span data-agent-dot class="h-2 w-2 shrink-0 rounded-full bg-amber/60" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live System / LLMOps Telemetry Card -->
+      <div class="border-t border-border-soft p-3">
+        <button
+          id="metrics-toggle"
+          type="button"
+          aria-expanded="false"
+          class="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-border-soft bg-cream/70 px-3 py-2 text-left text-xs transition-colors hover:border-coral/60"
+        >
+          <span class="flex items-center gap-2 font-medium text-ink">
+            <span id="health-beacon" class="beacon text-sage" aria-hidden="true"></span>
+            <span id="connection-label">Session active</span>
+          </span>
+          <span class="font-mono text-[11px] text-ink-soft">Telemetry</span>
+        </button>
+        <div
+          id="metrics-panel"
+          class="mt-2 hidden space-y-1.5 rounded-xl border border-border-soft bg-cream/60 p-3 font-mono text-[11px] text-ink-soft anim-pop"
+        >
+          <div class="flex justify-between gap-2">
+            <span>Chat requests</span>
+            <span id="metric-requests" class="font-semibold text-ink">0</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span>Cache hit rate</span>
+            <span id="metric-cache" class="font-semibold text-sage">0%</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span>Avg latency</span>
+            <span id="metric-latency" class="font-semibold text-ink">—</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span>Est. LLM cost</span>
+            <span id="metric-cost" class="font-semibold text-ink">$0.00</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Chat Stage -->
+    <div class="relative flex min-w-0 flex-1 flex-col">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2 border-b border-border-soft bg-cream/85 px-4 py-2.5 backdrop-blur-md sm:px-6">
+        <div class="flex min-w-0 items-center gap-2">
+          <button
+            id="open-sidebar"
+            type="button"
+            aria-label="Open chat history"
+            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border-soft bg-paper text-ink transition-colors hover:border-coral md:hidden"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h12" />
+            </svg>
+          </button>
+          <div class="min-w-0">
+            <h1 id="active-thread-title" class="truncate font-display text-lg font-semibold text-ink sm:text-xl">
+              Shopping Concierge
+            </h1>
+            <p class="truncate text-xs text-ink-soft">
+              Hybrid RAG · Guardrails · Verified quotes · HITL mock orders
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span
+            id="status-pill"
+            role="status"
+            aria-live="polite"
+            class="inline-flex items-center gap-2 rounded-full border border-border-soft bg-paper px-3 py-1.5 text-xs font-medium text-ink-soft"
+          >
+            <span class="h-2 w-2 rounded-full bg-sage" aria-hidden="true"></span>
+            <span id="status">Connecting…</span>
+          </span>
+
+          <button
+            type="button"
+            data-theme-toggle
+            aria-label="Toggle dark mode"
+            class="flex h-11 w-11 items-center justify-center rounded-xl border border-border-soft bg-paper text-ink-soft transition-colors hover:border-coral hover:text-coral-dark"
+          >
+            <svg data-icon="moon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+            </svg>
+            <svg data-icon="sun" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="4" />
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Conversation Canvas -->
+      <main class="relative flex-1 overflow-y-auto px-4 pb-44 pt-6 sm:px-6">
+        <!-- Ambient floating glow -->
+        <div class="ambient-orb anim-float pointer-events-none absolute left-1/2 top-8 h-64 w-80 -translate-x-1/2 rounded-full" aria-hidden="true"></div>
+
+        <div class="relative mx-auto w-full max-w-3xl">
+          <!-- Empty Welcome State -->
+          <section id="welcome-state" class="py-6 sm:py-10">
+            <div class="mb-8 text-center anim-rise">
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-border-soft bg-paper px-3 py-1 text-xs font-medium text-coral-dark shadow-2xs">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" />
+                </svg>
+                Autonomous Shopping Assistant
+              </span>
+              <h2 class="mt-4 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+                Find the right tech, verified.
+              </h2>
+              <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-ink-soft sm:text-base">
+                Compare exact Flipkart variants, check real-time listing prices and offers, or preview a safe mock order with human approval.
+              </p>
+            </div>
+
+            <div class="grid gap-3 sm:grid-cols-3">
+              <button
+                type="button"
+                data-starter="Samsung phone under 20000 with 128 GB"
+                class="card-spell stagger-item group flex min-h-28 flex-col justify-between rounded-2xl border border-border-soft bg-paper p-4 text-left"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-lg bg-coral-soft px-2 py-1 text-[11px] font-semibold text-coral-dark">Sales &amp; Budget</span>
+                  <svg class="h-4 w-4 text-ink-soft transition-transform group-hover:translate-x-0.5 group-hover:text-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                  </svg>
+                </div>
+                <p class="mt-3 text-sm font-medium leading-snug text-ink">
+                  Samsung phone under ₹20,000 with 128 GB
+                </p>
+              </button>
+
+              <button
+                type="button"
+                data-starter="Compare Samsung Galaxy A55 vs POCO X7"
+                class="card-spell stagger-item group flex min-h-28 flex-col justify-between rounded-2xl border border-border-soft bg-paper p-4 text-left"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-lg bg-sage-soft px-2 py-1 text-[11px] font-semibold text-sage">Specs &amp; Compare</span>
+                  <svg class="h-4 w-4 text-ink-soft transition-transform group-hover:translate-x-0.5 group-hover:text-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                  </svg>
+                </div>
+                <p class="mt-3 text-sm font-medium leading-snug text-ink">
+                  Compare Samsung Galaxy A55 vs POCO X7
+                </p>
+              </button>
+
+              <button
+                type="button"
+                data-starter="Best gaming laptop under 80000, compare specs, verify price"
+                class="card-spell stagger-item group flex min-h-28 flex-col justify-between rounded-2xl border border-border-soft bg-paper p-4 text-left"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-lg bg-amber-soft px-2 py-1 text-[11px] font-semibold text-amber">Multi-Step Plan</span>
+                  <svg class="h-4 w-4 text-ink-soft transition-transform group-hover:translate-x-0.5 group-hover:text-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                  </svg>
+                </div>
+                <p class="mt-3 text-sm font-medium leading-snug text-ink">
+                  Best gaming laptop under ₹80k, compare specs &amp; verify price
+                </p>
+              </button>
+            </div>
+          </section>
+
+          <!-- Message Feed -->
+          <ol id="messages" class="space-y-4" aria-label="Messages"></ol>
+
+          <!-- Live Streaming / Gemini-style Thinking Indicator -->
+          <div id="thinking-indicator" class="mt-4 hidden anim-pop" aria-live="polite">
+            <div class="inline-flex items-center gap-3.5 rounded-full border border-border-soft bg-paper/90 px-4 py-2.5 shadow-sm backdrop-blur-md">
+              <div class="gemini-orb-loader" aria-hidden="true">
+                <span class="gemini-orb"></span>
+                <span class="gemini-orb"></span>
+                <span class="gemini-orb"></span>
+              </div>
+              <span id="thinking-text" class="shimmer-text text-xs font-medium tracking-wide">Searching Flipkart catalog…</span>
+            </div>
+          </div>
+
+          <!-- Pending HITL Approvals -->
+          <div id="approvals" class="mt-5 space-y-3" aria-label="Pending mock order approvals"></div>
+        </div>
+      </main>
+
+      <!-- Floating Bottom Composer Dock -->
+      <div class="pointer-events-none fixed bottom-0 left-0 right-0 z-20 bg-gradient-to-t from-cream via-cream/95 to-transparent px-4 pb-4 pt-6 md:left-72 sm:px-6">
+        <div class="pointer-events-auto mx-auto w-full max-w-3xl">
+          <!-- Quick follow-up chips -->
+          <div id="quick-chips" class="mb-2.5 flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              data-starter="Best phone under 30000"
+              class="min-h-9 rounded-full border border-border-soft bg-paper/90 px-3 py-1 text-xs font-medium text-ink-soft transition-colors hover:border-coral hover:text-coral-dark"
+            >
+              Phones &lt; ₹30k
+            </button>
+            <button
+              type="button"
+              data-starter="Best laptop under 65000"
+              class="min-h-9 rounded-full border border-border-soft bg-paper/90 px-3 py-1 text-xs font-medium text-ink-soft transition-colors hover:border-coral hover:text-coral-dark"
+            >
+              Laptops &lt; ₹65k
+            </button>
+            <button
+              type="button"
+              data-starter="Best 4K smart TV"
+              class="min-h-9 rounded-full border border-border-soft bg-paper/90 px-3 py-1 text-xs font-medium text-ink-soft transition-colors hover:border-coral hover:text-coral-dark"
+            >
+              4K Smart TVs
+            </button>
+            <button
+              type="button"
+              data-starter="AMOLED calling smartwatch under 5000"
+              class="min-h-9 rounded-full border border-border-soft bg-paper/90 px-3 py-1 text-xs font-medium text-ink-soft transition-colors hover:border-coral hover:text-coral-dark"
+            >
+              Smartwatches
+            </button>
+            <button
+              type="button"
+              data-starter="Double door refrigerator under 30000"
+              class="min-h-9 rounded-full border border-border-soft bg-paper/90 px-3 py-1 text-xs font-medium text-ink-soft transition-colors hover:border-coral hover:text-coral-dark"
+            >
+              Refrigerators
+            </button>
+            <button
+              type="button"
+              data-starter="Front load washing machine specs"
+              class="min-h-9 rounded-full border border-border-soft bg-paper/90 px-3 py-1 text-xs font-medium text-ink-soft transition-colors hover:border-coral hover:text-coral-dark"
+            >
+              Washing Machines
+            </button>
+          </div>
+
+          <form
+            id="chat-form"
+            class="flex items-center gap-2 rounded-3xl border border-border-soft bg-paper/95 p-2 pl-3 shadow-xl shadow-black/15 backdrop-blur-md transition-all focus-within:border-coral focus-within:ring-2 focus-within:ring-coral/25"
+          >
+            <label for="message" class="sr-only">Ask about a product</label>
+            <input
+              id="message"
+              name="message"
+              type="text"
+              autocomplete="off"
+              maxlength="2000"
+              required
+              placeholder="Ask about phones, laptops, TVs, watches, fridges, or washers…"
+              class="min-h-11 min-w-0 flex-1 bg-transparent px-3 text-sm text-ink placeholder:text-ink-soft/75 focus:outline-none sm:text-base"
+            />
+            <span id="char-count" class="hidden font-mono text-[11px] text-ink-soft sm:inline">0/2000</span>
+            <button
+              id="send"
+              type="submit"
+              disabled
+              aria-label="Send message"
+              class="btn-spell group flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-coral px-4 text-sm font-semibold text-paper shadow-sm hover:bg-coral-dark disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              <span class="hidden sm:inline">Send</span>
+              <svg class="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
 </Layout>
+
+<script>
+  const sidebar = document.querySelector<HTMLElement>('#sidebar')!;
+  const backdrop = document.querySelector<HTMLDivElement>('#sidebar-backdrop')!;
+  const openSidebarBtn = document.querySelector<HTMLButtonElement>('#open-sidebar')!;
+  const closeSidebarBtn = document.querySelector<HTMLButtonElement>('#close-sidebar')!;
+
+  const list = document.querySelector<HTMLUListElement>('#chat-list')!;
+  const threadCount = document.querySelector<HTMLSpanElement>('#thread-count')!;
+  const activeTitle = document.querySelector<HTMLHeadingElement>('#active-thread-title')!;
+  const welcomeState = document.querySelector<HTMLElement>('#welcome-state')!;
+  const transcript = document.querySelector<HTMLOListElement>('#messages')!;
+  const thinking = document.querySelector<HTMLDivElement>('#thinking-indicator')!;
+  const thinkingText = document.querySelector<HTMLSpanElement>('#thinking-text')!;
+  const approvalsEl = document.querySelector<HTMLDivElement>('#approvals')!;
+  const form = document.querySelector<HTMLFormElement>('#chat-form')!;
+  const input = document.querySelector<HTMLInputElement>('#message')!;
+  const charCount = document.querySelector<HTMLSpanElement>('#char-count')!;
+  const statusEl = document.querySelector<HTMLSpanElement>('#status')!;
+  const createBtn = document.querySelector<HTMLButtonElement>('#new-chat')!;
+  const sendBtn = document.querySelector<HTMLButtonElement>('#send')!;
+
+  const metricsToggle = document.querySelector<HTMLButtonElement>('#metrics-toggle')!;
+  const metricsPanel = document.querySelector<HTMLDivElement>('#metrics-panel')!;
+  const metricRequests = document.querySelector<HTMLSpanElement>('#metric-requests')!;
+  const metricCache = document.querySelector<HTMLSpanElement>('#metric-cache')!;
+  const metricLatency = document.querySelector<HTMLSpanElement>('#metric-latency')!;
+  const metricCost = document.querySelector<HTMLSpanElement>('#metric-cost')!;
+
+  let threadId: string | null = null;
+  let busy = false;
+  let threadsCache: Array<{ id: string; title: string }> = [];
+
+  // Design Spell: cursor-tracking spotlight on cards
+  document.addEventListener('pointermove', (event) => {
+    const card = (event.target as HTMLElement | null)?.closest<HTMLElement>('.card-spell');
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+    card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+  });
+
+  function setDrawerOpen(open: boolean) {
+    sidebar.classList.toggle('-translate-x-full', !open);
+    backdrop.classList.toggle('hidden', !open);
+  }
+  openSidebarBtn.onclick = () => setDrawerOpen(true);
+  closeSidebarBtn.onclick = () => setDrawerOpen(false);
+  backdrop.onclick = () => setDrawerOpen(false);
+
+  metricsToggle.onclick = () => {
+    const isHidden = metricsPanel.classList.toggle('hidden');
+    metricsToggle.setAttribute('aria-expanded', String(!isHidden));
+    if (!isHidden) void refreshMetrics();
+  };
+
+  input.addEventListener('input', () => {
+    charCount.textContent = `${input.value.length}/2000`;
+  });
+
+  async function request(path: string, options?: RequestInit) {
+    const response = await fetch('/api' + path, options);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response;
+  }
+
+  async function refreshMetrics() {
+    try {
+      const data = await (await request('/metrics')).json();
+      metricRequests.textContent = String(data.counters?.['requests.chat'] ?? 0);
+      metricCache.textContent = `${Math.round((data.cache?.hit_rate ?? 0) * 100)}%`;
+      const avg = data.latency_ms?.chat?.avg_ms;
+      metricLatency.textContent = typeof avg === 'number' ? `${avg} ms` : '—';
+      const cost = data.tokens?.estimated_cost_usd ?? 0;
+      metricCost.textContent = `$${Number(cost).toFixed(4)}`;
+    } catch {
+      // Telemetry is optional; ignore transient fetch errors
+    }
+  }
+
+  function safeHttpsUrl(raw: string): string | null {
+    try {
+      const parsed = new URL(raw.trim());
+      return parsed.protocol === 'https:' ? parsed.toString() : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function buildProductCard(bulletLine: string, subLines: string[], rankLabel?: string): HTMLElement {
+    const clean = bulletLine.replace(/^[•*-]\s*/, '').trim();
+    const parts = clean.split(' — ').map((p) => p.trim());
+    const title = parts[0] || clean;
+    let memSpec = '';
+
+    let priceText = '';
+    let sourceUrl: string | null = null;
+    let imageUrl: string | null = null;
+    const featureSpecs: string[] = [];
+
+    for (const part of parts.slice(1)) {
+      if (part.startsWith('Image:')) {
+        const imgMatch = part.match(/https:\/\/[^\s)]+/);
+        if (imgMatch) imageUrl = safeHttpsUrl(imgMatch[0]);
+        continue;
+      }
+      if (part.startsWith('Source:')) {
+        const urlMatch = part.match(/https:\/\/[^\s)]+/);
+        if (urlMatch) sourceUrl = safeHttpsUrl(urlMatch[0]);
+        continue;
+      }
+      const priceMatch = part.match(/₹[\d,]+(?:\.\d{1,2})?/);
+      const urlMatch = part.match(/https:\/\/[^\s)]+/);
+      if (priceMatch) {
+        priceText = priceMatch[0];
+        if (urlMatch) sourceUrl = safeHttpsUrl(urlMatch[0]);
+        continue;
+      }
+      if (!memSpec && /\b\d+\s*GB\s*(?:RAM|storage)\b/i.test(part) && !part.includes('|')) {
+        memSpec = part;
+        continue;
+      }
+      const splitSpecs = part
+        .replace(/^\[|\]$/g, '')
+        .split(/\s*\|\s*/)
+        .map((s) => s.replace(/^['"]|['"]$/g, '').trim())
+        .filter((s) => s && s.toUpperCase() !== 'NA');
+      featureSpecs.push(...splitSpecs);
+    }
+
+    const card = document.createElement('div');
+    card.className = 'card-spell stagger-item flex h-full flex-col rounded-2xl border border-border-soft bg-paper p-4 shadow-xs';
+
+    if (imageUrl) {
+      const imgWrap = document.createElement('div');
+      imgWrap.className = 'relative mb-3 flex h-40 w-full items-center justify-center overflow-hidden rounded-xl bg-white p-3';
+      const img = document.createElement('img');
+      img.src = imageUrl;
+      img.alt = title;
+      img.loading = 'lazy';
+      img.className = 'product-thumb max-h-full max-w-full object-contain opacity-0';
+      img.onload = () => img.classList.remove('opacity-0');
+      img.onerror = () => imgWrap.remove();
+      imgWrap.append(img);
+      if (rankLabel) {
+        const rankBadge = document.createElement('span');
+        rankBadge.className = 'absolute left-2.5 top-2.5 rounded-full bg-ink/85 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-white backdrop-blur-xs';
+        rankBadge.textContent = rankLabel;
+        imgWrap.append(rankBadge);
+      }
+      card.append(imgWrap);
+    } else if (rankLabel) {
+      const rankRow = document.createElement('div');
+      rankRow.className = 'mb-2';
+      const rankBadge = document.createElement('span');
+      rankBadge.className = 'inline-block rounded-full bg-coral-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold text-coral-dark';
+      rankBadge.textContent = rankLabel;
+      rankRow.append(rankBadge);
+      card.append(rankRow);
+    }
+
+    const top = document.createElement('div');
+    top.className = 'flex items-start justify-between gap-2';
+
+    const titleEl = document.createElement('h3');
+    titleEl.className = 'min-w-0 flex-1 font-display text-[15px] font-semibold leading-snug text-ink';
+    titleEl.textContent = title;
+    top.append(titleEl);
+
+    if (priceText) {
+      const badge = document.createElement('span');
+      badge.className = 'shrink-0 rounded-lg bg-sage-soft px-2.5 py-1 font-mono text-xs font-semibold text-sage';
+      badge.textContent = priceText;
+      top.append(badge);
+    }
+    card.append(top);
+
+    if (memSpec) {
+      const pills = document.createElement('div');
+      pills.className = 'mt-2 flex flex-wrap gap-1.5';
+      for (const chip of memSpec.split(',').map((s) => s.trim()).filter(Boolean)) {
+        const pill = document.createElement('span');
+        pill.className = 'rounded-md bg-cream-dark px-2 py-0.5 font-mono text-[11px] font-medium text-ink-soft';
+        pill.textContent = chip;
+        pills.append(pill);
+      }
+      card.append(pills);
+    }
+
+    if (featureSpecs.length) {
+      const featList = document.createElement('ul');
+      featList.className = 'mt-2.5 space-y-1.5 border-t border-border-soft/70 pt-2.5 text-xs leading-relaxed text-ink-soft';
+      const uniqueSpecs = [...new Set(featureSpecs)].slice(0, 5);
+      for (const spec of uniqueSpecs) {
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-2';
+        const dot = document.createElement('span');
+        dot.className = 'mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-coral';
+        dot.setAttribute('aria-hidden', 'true');
+        const txt = document.createElement('span');
+        txt.textContent = spec;
+        li.append(dot, txt);
+        featList.append(li);
+      }
+      card.append(featList);
+    }
+
+    if (subLines.length) {
+      const metaList = document.createElement('ul');
+      metaList.className = 'mt-2.5 space-y-1 border-t border-border-soft/70 pt-2 text-xs text-ink-soft';
+      for (const line of subLines) {
+        const li = document.createElement('li');
+        li.textContent = line.trim();
+        metaList.append(li);
+      }
+      card.append(metaList);
+    }
+
+    const actions = document.createElement('div');
+    actions.className = 'mt-auto flex flex-wrap items-center gap-2 pt-3.5';
+
+    if (sourceUrl) {
+      let siteLabel = 'Buy on Site ↗';
+      try {
+        const host = new URL(sourceUrl).hostname.toLowerCase();
+        siteLabel = host.includes('flipkart.com') ? 'Buy on Flipkart ↗' : 'Visit Official Site ↗';
+      } catch {
+        siteLabel = 'Buy on Site ↗';
+      }
+      const link = document.createElement('a');
+      link.href = sourceUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.className = 'btn-spell inline-flex min-h-9 flex-1 items-center justify-center gap-1 rounded-xl bg-coral px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-coral-dark';
+      link.textContent = siteLabel;
+      actions.append(link);
+    }
+
+    const buyBtn = document.createElement('button');
+    buyBtn.type = 'button';
+    buyBtn.className = 'inline-flex min-h-9 items-center rounded-xl border border-border-soft bg-cream/60 px-2.5 py-1 text-xs font-medium text-ink-soft transition-colors hover:border-coral hover:text-coral-dark';
+    buyBtn.textContent = 'Mock order';
+    buyBtn.onclick = () => {
+      input.value = `buy ${title}`;
+      input.focus();
+      charCount.textContent = `${input.value.length}/2000`;
+    };
+    actions.append(buyBtn);
+
+    card.append(actions);
+    return card;
+  }
+
+  function renderAssistantBody(content: string): HTMLElement {
+    const wrap = document.createElement('div');
+    wrap.className = 'stream-reveal space-y-3';
+
+    const lines = content.split('\n');
+    let i = 0;
+    let pendingItems: Array<{ bullet: string; subs: string[] }> = [];
+
+    const flushCards = () => {
+      if (!pendingItems.length) return;
+      if (pendingItems.length >= 2) {
+        const header = document.createElement('div');
+        header.className = 'flex items-center justify-between gap-2';
+        const pill = document.createElement('span');
+        pill.className = 'inline-flex items-center gap-1.5 rounded-full bg-coral-soft px-2.5 py-1 text-[11px] font-semibold text-coral-dark';
+        pill.textContent = 'Top 2 Side-by-Side Comparison';
+        header.append(pill);
+        wrap.append(header);
+
+        const topGrid = document.createElement('div');
+        topGrid.className = 'grid items-stretch gap-3.5 sm:grid-cols-2';
+        topGrid.append(buildProductCard(pendingItems[0].bullet, pendingItems[0].subs, '#1 Top Pick'));
+        topGrid.append(buildProductCard(pendingItems[1].bullet, pendingItems[1].subs, '#2 Compare'));
+        wrap.append(topGrid);
+
+        if (pendingItems.length > 2) {
+          const more = document.createElement('details');
+          more.className = 'rounded-2xl border border-border-soft bg-cream/40 px-3.5 py-2.5';
+          const summary = document.createElement('summary');
+          summary.className = 'cursor-pointer select-none text-xs font-medium text-ink-soft transition-colors hover:text-coral-dark';
+          summary.textContent = `Show ${pendingItems.length - 2} more matching ${pendingItems.length - 2 === 1 ? 'option' : 'options'}`;
+          more.append(summary);
+
+          const extraGrid = document.createElement('div');
+          extraGrid.className = 'mt-3 grid items-stretch gap-3 sm:grid-cols-2';
+          for (const item of pendingItems.slice(2)) {
+            extraGrid.append(buildProductCard(item.bullet, item.subs));
+          }
+          more.append(extraGrid);
+          wrap.append(more);
+        }
+      } else {
+        const single = document.createElement('div');
+        single.className = 'grid gap-3';
+        single.append(buildProductCard(pendingItems[0].bullet, pendingItems[0].subs));
+        wrap.append(single);
+      }
+      pendingItems = [];
+    };
+
+    while (i < lines.length) {
+      const line = lines[i];
+      const trimmed = line.trim();
+      if (!trimmed) {
+        i += 1;
+        continue;
+      }
+      if (trimmed.startsWith('• ')) {
+        const subLines: string[] = [];
+        let j = i + 1;
+        while (j < lines.length && lines[j].startsWith('  ')) {
+          subLines.push(lines[j]);
+          j += 1;
+        }
+        pendingItems.push({ bullet: trimmed, subs: subLines });
+        i = j;
+        continue;
+      }
+      flushCards();
+      if (trimmed.startsWith('Catalog match for ')) {
+        const heading = document.createElement('p');
+        heading.className = 'pt-1 font-display text-sm font-semibold text-coral-dark';
+        heading.textContent = trimmed;
+        wrap.append(heading);
+      } else if (
+        trimmed.startsWith('Current prices') ||
+        trimmed.startsWith('A current price') ||
+        trimmed.startsWith('Mock booking only') ||
+        trimmed.startsWith('I could only verify part')
+      ) {
+        const notice = document.createElement('p');
+        notice.className = 'rounded-xl border border-amber/30 bg-amber-soft/70 px-3 py-2 text-xs font-medium text-amber';
+        notice.textContent = trimmed;
+        wrap.append(notice);
+      } else {
+        const para = document.createElement('p');
+        para.className = 'whitespace-pre-wrap break-words text-sm leading-relaxed text-ink';
+        para.textContent = trimmed;
+        wrap.append(para);
+      }
+      i += 1;
+    }
+    flushCards();
+    return wrap;
+  }
+
+  const AGENT_META: Record<string, { label: string; role: string; pillClass: string }> = {
+    sales: {
+      label: 'Sales Agent',
+      role: 'Discovery & Live Pricing',
+      pillClass: 'bg-coral-soft text-coral-dark',
+    },
+    technical: {
+      label: 'Technical Agent',
+      role: 'Specs & Comparisons',
+      pillClass: 'bg-sage-soft text-sage',
+    },
+    booking: {
+      label: 'Booking Agent',
+      role: 'HITL Safe Orders',
+      pillClass: 'bg-amber-soft text-amber',
+    },
+    orchestrator: {
+      label: 'Supervisor Graph',
+      role: 'Multi-Step Planner',
+      pillClass: 'bg-coral-soft text-coral-dark',
+    },
+    guardrail: {
+      label: 'Safety Guard',
+      role: 'Input & PII Protection',
+      pillClass: 'bg-amber-soft text-amber',
+    },
+  };
+
+  function inferAgent(userPrompt: string, assistantReply: string): string {
+    const q = (userPrompt || '').toLowerCase();
+    const r = (assistantReply || '').toLowerCase();
+    if (r.includes('remove personal details') || r.includes('only help with product search')) return 'guardrail';
+    if (r.includes('mock booking') || r.includes('choose a listing for your mock order') || /\b(buy|order|book|cancel|purchase)\b/.test(q)) return 'booking';
+    if (r.includes('i could only verify part') || (/\bcompare\b/.test(q) && /\b(under|below|price|verify)\b/.test(q))) return 'orchestrator';
+    if (r.includes('catalog match for') || /\b(compare|vs\.?|versus|specs?|specifications?|features?)\b/.test(q)) return 'technical';
+    return 'sales';
+  }
+
+  function highlightActiveAgent(agentKey: string | null) {
+    document.querySelectorAll<HTMLElement>('[data-agent-card]').forEach((card) => {
+      const key = card.dataset.agentCard;
+      const active = agentKey === key || (agentKey === 'orchestrator' && (key === 'sales' || key === 'technical'));
+      card.classList.toggle('border-coral', active);
+      card.classList.toggle('bg-coral-soft/40', active);
+      const dot = card.querySelector<HTMLElement>('[data-agent-dot]');
+      if (dot) dot.classList.toggle('beacon', active);
+    });
+  }
+
+  function appendMessageBubble(role: string, content: string, animate = false, agentKey?: string) {
+    const item = document.createElement('li');
+    item.className = `flex ${role === 'user' ? 'justify-end' : 'justify-start'} ${animate ? 'anim-rise' : ''}`;
+
+    const bubble = document.createElement('div');
+    if (role === 'user') {
+      bubble.className = 'max-w-[85%] rounded-2xl rounded-br-sm bg-coral px-4 py-3 text-sm leading-relaxed text-white shadow-sm sm:max-w-[75%]';
+      bubble.textContent = content;
+    } else {
+      bubble.className = 'w-full max-w-full rounded-2xl rounded-bl-sm border border-border-soft bg-paper/90 p-4 shadow-2xs';
+      const label = document.createElement('div');
+      label.className = 'mb-2.5 flex flex-wrap items-center justify-between gap-2';
+
+      const leftMeta = document.createElement('div');
+      leftMeta.className = 'flex items-center gap-2';
+      const brandTxt = document.createElement('span');
+      brandTxt.className = 'text-[11px] font-semibold uppercase tracking-wider text-ink-soft';
+      brandTxt.textContent = 'Flipkart Assist';
+      leftMeta.append(brandTxt);
+
+      const meta = AGENT_META[agentKey || 'sales'] || AGENT_META.sales;
+      const agentPill = document.createElement('span');
+      agentPill.className = `rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${meta.pillClass}`;
+      agentPill.textContent = meta.label;
+      leftMeta.append(agentPill);
+
+      const roleTxt = document.createElement('span');
+      roleTxt.className = 'text-[11px] text-ink-soft/80';
+      roleTxt.textContent = meta.role;
+
+      label.append(leftMeta, roleTxt);
+      bubble.append(label, renderAssistantBody(content));
+    }
+
+    item.append(bubble);
+    transcript.append(item);
+  }
+
+  async function openThread(id: string) {
+    const history = await (await request('/threads/' + id)).json();
+    threadId = id;
+    const current = threadsCache.find((t) => t.id === id);
+    activeTitle.textContent = current && current.title !== 'New chat' ? current.title : 'Shopping Concierge';
+
+    transcript.replaceChildren();
+    const hasMessages = history.messages.length > 0;
+    welcomeState.classList.toggle('hidden', hasMessages);
+
+    let lastUserPrompt = '';
+    history.messages.forEach((msg: { role: string; content: string }, idx: number) => {
+      if (msg.role === 'user') {
+        lastUserPrompt = msg.content;
+        appendMessageBubble('user', msg.content, idx === history.messages.length - 1);
+      } else {
+        const inferred = inferAgent(lastUserPrompt, msg.content);
+        appendMessageBubble('assistant', msg.content, idx === history.messages.length - 1, inferred);
+      }
+    });
+
+    approvalsEl.replaceChildren();
+    for (const approval of history.approvals) {
+      const card = document.createElement('div');
+      card.className = 'anim-pop flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber/40 bg-amber-soft/60 p-4 shadow-xs';
+
+      const info = document.createElement('div');
+      info.className = 'min-w-0 flex-1';
+      const badge = document.createElement('span');
+      badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-amber';
+      badge.textContent = 'Human Approval Required';
+      const label = document.createElement('p');
+      label.className = 'mt-1 text-sm font-medium text-ink';
+      label.textContent = approval.action === 'create'
+        ? `Create mock order for ${approval.title} · ${approval.target_id}`
+        : `Cancel mock order ${approval.target_id} · ${approval.title}`;
+      info.append(badge, label);
+      card.append(info);
+
+      const btnGroup = document.createElement('div');
+      btnGroup.className = 'flex flex-wrap items-center gap-2';
+      for (const [decision, caption, style] of [
+        ['approve', 'Approve', 'bg-sage text-paper hover:opacity-90'],
+        ['reject', 'Reject', 'border border-border-soft bg-paper text-ink hover:border-coral hover:text-coral-dark'],
+      ]) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = caption;
+        button.className = `btn-spell min-h-11 rounded-xl px-4 py-2 text-xs font-semibold ${style}`;
+        button.onclick = () => run(async () => {
+          await request(`/threads/${id}/approvals/${approval.id}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ decision }),
+          });
+          await openThread(id);
+        });
+        btnGroup.append(button);
+      }
+      card.append(btnGroup);
+      approvalsEl.append(card);
+    }
+
+    renderThreadList();
+    setDrawerOpen(false);
+    transcript.lastElementChild?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  }
+
+  function renderThreadList() {
+    threadCount.textContent = String(threadsCache.length);
+    list.replaceChildren();
+    threadsCache.forEach((thread, index) => {
+      const item = document.createElement('li');
+      item.className = 'group flex items-center gap-1';
+
+      const isActive = thread.id === threadId;
+      const openBtn = document.createElement('button');
+      openBtn.type = 'button';
+      openBtn.className = `flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-xl px-3 py-2 text-left text-sm transition-colors ${
+        isActive
+          ? 'bg-coral-soft font-semibold text-coral-dark'
+          : 'text-ink-soft hover:bg-cream-dark hover:text-ink'
+      }`;
+      const label = document.createElement('span');
+      label.className = 'truncate';
+      label.textContent = thread.title === 'New chat' ? `Chat ${threadsCache.length - index}` : thread.title;
+      openBtn.append(label);
+      openBtn.onclick = () => run(() => openThread(thread.id));
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.ariaLabel = 'Delete chat';
+      delBtn.className = 'flex h-11 w-9 shrink-0 items-center justify-center rounded-lg text-ink-soft opacity-60 transition-opacity hover:bg-cream-dark hover:text-coral-dark group-hover:opacity-100';
+      delBtn.textContent = '×';
+      delBtn.onclick = (e) => {
+        e.stopPropagation();
+        void run(async () => {
+          await request('/threads/' + thread.id, { method: 'DELETE' });
+          if (threadId === thread.id) threadId = null;
+          await loadThreads();
+          if (!threadId) {
+            transcript.replaceChildren();
+            approvalsEl.replaceChildren();
+            welcomeState.classList.remove('hidden');
+            activeTitle.textContent = 'Shopping Concierge';
+          }
+        });
+      };
+
+      item.append(openBtn, delBtn);
+      list.append(item);
+    });
+  }
+
+  async function loadThreads() {
+    threadsCache = await (await request('/threads')).json();
+    renderThreadList();
+    if (threadsCache.length && !threadId) {
+      await openThread(threadsCache[0].id);
+    }
+  }
+
+  async function newThread() {
+    const thread = await (await request('/threads', { method: 'POST' })).json();
+    threadId = thread.id;
+    await loadThreads();
+    await openThread(thread.id);
+  }
+
+  async function run(action: () => Promise<void>) {
+    if (busy) return;
+    busy = true;
+    sendBtn.disabled = createBtn.disabled = true;
+    try {
+      await action();
+      statusEl.textContent = 'Ready';
+    } catch {
+      statusEl.textContent = 'Connection issue — try again';
+    } finally {
+      busy = false;
+      sendBtn.disabled = createBtn.disabled = false;
+      thinking.classList.add('hidden');
+    }
+  }
+
+  async function submitQuery(message: string) {
+    const clean = message.trim();
+    if (!clean) return;
+    await run(async () => {
+      if (!threadId) {
+        const created = await (await request('/threads', { method: 'POST' })).json();
+        threadId = created.id;
+        await loadThreads();
+      }
+      const id = threadId!;
+      welcomeState.classList.add('hidden');
+      appendMessageBubble('user', clean, true);
+      let activeAgentLabel = 'Sales Agent';
+      const stageLabels = [
+        'Searching verified Flipkart catalog…',
+        'Comparing top product specs…',
+        'Verifying live prices & offers…',
+      ];
+      let stageIdx = 0;
+      thinkingText.textContent = stageLabels[0];
+      thinking.classList.remove('hidden');
+      statusEl.textContent = 'Searching…';
+      thinking.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      const stageTimer = window.setInterval(() => {
+        stageIdx = (stageIdx + 1) % stageLabels.length;
+        thinkingText.textContent = `${activeAgentLabel} · ${stageLabels[stageIdx]}`;
+      }, 2200);
+
+      const response = await request('/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ thread_id: id, message: clean }),
+      });
+      const reader = response.body!.pipeThrough(new TextDecoderStream()).getReader();
+      let buffer = '';
+      let complete = false;
+      try {
+        while (true) {
+          const chunk = await reader.read();
+          if (chunk.done) break;
+          buffer += chunk.value;
+          const frames = buffer.split(/\r?\n\r?\n/);
+          buffer = frames.pop()!;
+          for (const frame of frames) {
+            const event = frame.match(/^event: (.+)$/m)?.[1]?.trim();
+            const dataLine = frame.match(/^data: (.+)$/m)?.[1]?.trim();
+            if (event === 'progress') {
+              statusEl.textContent = 'Searching…';
+              if (dataLine) {
+                try {
+                  const payload = JSON.parse(dataLine);
+                  if (payload.agent && AGENT_META[payload.agent]) {
+                    activeAgentLabel = AGENT_META[payload.agent].label;
+                    highlightActiveAgent(payload.agent);
+                    thinkingText.textContent = `${activeAgentLabel} · ${stageLabels[stageIdx]}`;
+                  }
+                } catch {}
+              }
+            }
+            if (event === 'error') throw new Error('Save failed');
+            if (event === 'final') complete = true;
+          }
+        }
+      } finally {
+        window.clearInterval(stageTimer);
+        highlightActiveAgent(null);
+        await reader.cancel();
+      }
+      if (!complete) throw new Error('Stream closed before final event');
+      input.value = '';
+      charCount.textContent = '0/2000';
+      await openThread(id);
+      if (!metricsPanel.classList.contains('hidden')) void refreshMetrics();
+    });
+  }
+
+  createBtn.onclick = () => run(newThread);
+
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    void submitQuery(input.value);
+  };
+
+  document.addEventListener('click', (event) => {
+    const starter = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-starter]');
+    if (!starter || busy) return;
+    const query = starter.dataset.starter;
+    if (query) void submitQuery(query);
+  });
+
+  void run(async () => {
+    statusEl.textContent = 'Connecting…';
+    await request('/session', { method: 'POST' });
+    await loadThreads();
+    statusEl.textContent = 'Ready';
+  });
+</script>

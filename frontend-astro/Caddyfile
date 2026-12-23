@@ -1,0 +1,11 @@
+:80 {
+	handle_path /api/* {
+		reverse_proxy backend:8001 {
+			flush_interval -1
+		}
+	}
+	handle {
+		root * /srv
+		file_server
+	}
+}

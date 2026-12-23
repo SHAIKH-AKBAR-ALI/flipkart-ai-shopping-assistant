@@ -1,0 +1,142 @@
+[
+  {
+    "model_query": "Samsung Galaxy A55",
+    "title": "Samsung Galaxy A55 5G (256 GB Storage, 12 ... - Flipkart",
+    "storage_hint_gb": 256,
+    "listing_url": "https://www.flipkart.com/samsung-galaxy-a55-5g-awesome-iceblue-256-gb/p/itm9d66e3d4ee04f",
+    "status": "discovered"
+  },
+  {
+    "model_query": "Samsung Galaxy A55",
+    "title": "Samsung Galaxy A55 5G (128 GB Storage, 8 ...",
+    "storage_hint_gb": 128,
+    "listing_url": "https://www.flipkart.com/samsung-galaxy-a55-5g-awesome-iceblue-128-gb/p/itm0bb662185bcc4",
+    "status": "discovered"
+  },
+  {
+    "model_query": "Motorola Edge 60 Fusion",
+    "title": "MOTOROLA Edge 60 Fusion 5G (256 GB Storage, 12 ...",
+    "storage_hint_gb": 256,
+    "listing_url": "https://www.flipkart.com/motorola-edge-60-fusion-5g-pantone-slipstream-256-gb/p/itmd3151f89e7078",
+    "status": "discovered"
+  },
+  {
+    "model_query": "Motorola Edge 60 Fusion",
+    "title": "MOTOROLA Edge 60 Fusion 5G (128 GB Storage, 8 ...",
+    "storage_hint_gb": 128,
+    "listing_url": "https://www.flipkart.com/motorola-edge-60-fusion-5g-pantone-amazonite-128-gb/p/itm0ba5c1f57331a",
+    "status": "discovered"
+  },
+  {
+    "model_query": "realme P3",
+    "title": "realme P3 5G (128 GB Storage, 6 GB RAM) Online at Best ...",
+    "storage_hint_gb": 128,
+    "listing_url": "https://www.flipkart.com/realme-p3-5g-space-silver-128-gb/p/itm69060f73d27e8",
+    "status": "discovered"
+  },
+  {
+    "model_query": "Redmi Note 14",
+    "title": "REDMI Note 14 5G (128 GB Storage, 6 GB RAM) Online at ...",
+    "storage_hint_gb": 128,
+    "listing_url": "https://www.flipkart.com/redmi-note-14-5g-phantom-blue-128-gb/p/itm286050144e377",
+    "status": "discovered"
+  },
+  {
+    "model_query": "vivo T4",
+    "title": "vivo T4 5G ( 128 GB Storage, 8 GB RAM ) Online at Best ...",
+    "storage_hint_gb": 128,
+    "listing_url": "https://www.flipkart.com/vivo-t4-5g-emerald-blaze-128-gb/p/itmc2634fd4daeb9",
+    "status": "discovered"
+  },
+  {
+    "model_query": "OPPO K13",
+    "title": "OPPO K13 5G (256 GB Storage, 8 GB RAM ...",
+    "storage_hint_gb": 256,
+    "listing_url": "https://www.flipkart.com/product/p/itme",
+    "status": "discovered"
+  },
+  {
+    "model_query": "OnePlus Nord CE4",
+    "title": "OnePlus Nord CE4 (128 GB Storage, 8 GB RAM) Online at ...",
+    "storage_hint_gb": 128,
+    "listing_url": "https://www.flipkart.com/oneplus-nord-ce4-dark-chrome-256-gb/p/itm5a09089114afb",
+    "status": "discovered"
+  },
+  {
+    "model_query": "OnePlus Nord CE4",
+    "title": "OnePlus Nord CE4 (256 GB Storage, 8 GB RAM) Online at ...",
+    "storage_hint_gb": 256,
+    "listing_url": "https://www.flipkart.com/oneplus-nord-ce4-celadon-marble-256-gb/p/itm5a09089114afb",
+    "status": "discovered"
+  },
+  {
+    "model_query": "Nothing Phone 3a",
+    "title": "Nothing Phone (3a) (White, 128 GB) (8 GB RAM)",
+    "storage_hint_gb": 128,
+    "listing_url": "https://www.flipkart.com/nothing-phone-3a-black-128-gb/p/itm49557c5a65f9c",
+    "status": "discovered"
+  },
+  {
+    "model_query": "POCO X7",
+    "title": "POCO X7 5G (256 GB Storage, 8 GB RAM) Online at Best ...",
+    "storage_hint_gb": 256,
+    "listing_url": "https://www.flipkart.com/poco-x7-5g-yellow-256-gb/p/itm09a41b8f384f7",
+    "status": "discovered"
+  },
+  {
+    "model_query": "Samsung Galaxy M16",
+    "title": "Samsung Galaxy M16 5G (128 GB Storage, 4 GB RAM) ...",
+    "storage_hint_gb": 128,
+    "listing_url": "https://www.flipkart.com/samsung-galaxy-m16-5g-thunder-black-128-gb/p/itmf46b23a1eccd9",
+    "status": "discovered"
+  },
+  {
+    "model_query": "Samsung Galaxy A35",
+    "title": "Samsung Galaxy A35 5G (256 GB Storage, 8 ... - Flipkart",
+    "storage_hint_gb": 256,
+    "listing_url": "https://www.flipkart.com/samsung-galaxy-a35-5g-awesome-iceblue-256-gb/p/itmd3af671af1e42",
+    "status": "discovered"
+  },
+  {
+    "model_query": "Samsung Galaxy A35",
+    "title": "Samsung Galaxy A35 5G ( 128 GB Storage, 8 GB RAM ) ...",
+    "storage_hint_gb": 128,
+    "listing_url": "https://www.flipkart.com/samsung-galaxy-a35-5g-awesome-navy-128-gb/p/itm12fccc5bfbaac",
+    "status": "discovered"
+  },
+  {
+    "model_query": "Motorola G85",
+    "title": "MOTOROLA G85 5G (Cobalt Blue, 256 GB) (12 GB RAM)",
+    "storage_hint_gb": 256,
+    "listing_url": "https://www.flipkart.com/motorola-g85-5g-cobalt-blue-256-gb/p/itm86e54f2214094",
+    "status": "discovered"
+  },
+  {
+    "model_query": "Motorola G85",
+    "title": "Motorola G85 5G (Olive Green, 128 GB) (8 GB RAM)",
+    "storage_hint_gb": 128,
+    "listing_url": "https://www.flipkart.com/motorola-g85-5g-olive-green-128-gb/p/itm1c4b849213a0e",
+    "status": "discovered"
+  },
+  {
+    "model_query": "POCO X6",
+    "title": "POCO X6 5G (256 GB Storage, 12 GB RAM) Online at ...",
+    "storage_hint_gb": 256,
+    "listing_url": "https://www.flipkart.com/poco-x6-5g-snowstorm-white-256-gb/p/itmc37da758e10c1",
+    "status": "discovered"
+  },
+  {
+    "model_query": "realme P1",
+    "title": "realme P1 5G (Feather Blue, 128 GB) (6 GB RAM)",
+    "storage_hint_gb": 128,
+    "listing_url": "https://www.flipkart.com/realme-p1-5g-peacock-green-128-gb/p/itmae4447062b5b5",
+    "status": "discovered"
+  },
+  {
+    "model_query": "realme P1",
+    "title": "realme P1 Pro 5G (256 GB Storage, 8 ... - Flipkart",
+    "storage_hint_gb": 256,
+    "listing_url": "https://www.flipkart.com/realme-p1-pro-5g-phoenix-red-128-gb/p/itmc859edf8053dc",
+    "status": "discovered"
+  }
+]

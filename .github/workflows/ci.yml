@@ -1,0 +1,61 @@
+name: Flipkart AI Shopping Assistant V3 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-tests-and-evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python dependencies (CPU)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+
+      - name: Run backend unit & integration tests
+        run: python -B -m unittest discover -s backend -v
+
+      - name: Run Phase 9 CI regression evaluation suite
+        run: python -B -m evals.regression
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend-astro/package-lock.json
+
+      - name: Install & build Astro frontend
+        working-directory: frontend-astro
+        run: |
+          npm ci
+          npm run build
+
+  docker-build-check:
+    runs-on: ubuntu-latest
+    needs: [backend-tests-and-evals, frontend-build]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify backend Docker image builds
+        run: docker build -t flipkart-v3-backend:ci .
+
+      - name: Verify frontend Docker image builds
+        run: docker build -t flipkart-v3-frontend:ci ./frontend-astro

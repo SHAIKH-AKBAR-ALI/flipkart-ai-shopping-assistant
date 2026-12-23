@@ -5,7 +5,7 @@ interface Props {
   title?: string;
 }
 
-const { title = 'Flipkart Assist' } = Astro.props;
+const { title = 'Flipkart Assist V3' } = Astro.props;
 ---
 
 <html lang="en">
@@ -17,43 +17,45 @@ const { title = 'Flipkart Assist' } = Astro.props;
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
 			rel="stylesheet"
 		/>
 		<title>{title}</title>
 		<script is:inline>
 			(function () {
 				var stored = localStorage.getItem('flipkart_theme');
-				var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+				var dark = stored ? stored === 'dark' : true;
 				if (dark) document.documentElement.classList.add('dark');
 			})();
 		</script>
 	</head>
-	<body class="min-h-screen bg-cream text-ink font-body antialiased">
-		<button
-			id="theme-toggle"
-			type="button"
-			aria-label="Toggle dark mode"
-			class="fixed right-3 top-3 z-30 flex h-9 w-9 items-center justify-center rounded-full border border-border-soft bg-paper text-sm text-ink-soft shadow-sm transition-colors hover:border-coral hover:text-coral-dark sm:right-4 sm:top-4"
-		>
-			<span id="theme-toggle-icon">🌙</span>
-		</button>
+	<body class="min-h-screen bg-cream text-ink font-body antialiased selection:bg-coral-soft">
 		<slot />
 		<script>
-			const btn = document.getElementById('theme-toggle');
-			const icon = document.getElementById('theme-toggle-icon');
-
-			function syncIcon() {
-				icon.textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
+			function syncThemeIcons() {
+				const isDark = document.documentElement.classList.contains('dark');
+				document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+					btn.setAttribute('aria-pressed', String(isDark));
+					const sun = btn.querySelector<SVGElement>('[data-icon="sun"]');
+					const moon = btn.querySelector<SVGElement>('[data-icon="moon"]');
+					if (sun && moon) {
+						sun.classList.toggle('hidden', !isDark);
+						moon.classList.toggle('hidden', isDark);
+					}
+				});
 			}
 
-			btn.addEventListener('click', () => {
+			document.addEventListener('click', (event) => {
+				const target = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-theme-toggle]');
+				if (!target) return;
 				const isDark = document.documentElement.classList.toggle('dark');
 				localStorage.setItem('flipkart_theme', isDark ? 'dark' : 'light');
-				syncIcon();
+				target.classList.add('anim-spin-once');
+				window.setTimeout(() => target.classList.remove('anim-spin-once'), 380);
+				syncThemeIcons();
 			});
 
-			syncIcon();
+			syncThemeIcons();
 		</script>
 	</body>
 </html>

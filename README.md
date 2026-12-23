@@ -1,131 +1,120 @@
-# Flipkart AI Shopping Assistant
+# Flipkart AI Shopping Assistant V3
 
-A RAG-powered, multi-agent shopping assistant for Flipkart product catalogs — a LangGraph Supervisor routes every message to a Sales, Technical, or Booking agent, backed by a hybrid dense + BM25 retrieval pipeline over AstraDB.
+**Autonomous Multi-Agent Shopping Concierge with Hybrid RAG, MCP, Guardrails, LLMOps & Evaluations**
 
-**Live demo:** [Frontend URL] | [Backend URL] <!-- fill in after deploy -->
-
-![Screenshot](docs/screenshot.png) <!-- add screenshot after deploy -->
+An end-to-end production-style GenAI shopping assistant built with **FastAPI**, **LangGraph**, **Astro + Tailwind CSS**, **AstraDB**, **PostgreSQL**, **Redis**, **FastMCP**, and **Langfuse**. Covers **6 product categories** (Mobiles, Laptops, TVs, Smartwatches, Refrigerators, Washing Machines) with verified Flipkart quotes, product thumbnails, side-by-side comparisons, and human-in-the-loop (HITL) safe mock orders.
 
 ---
 
-## What it does
+## Architecture (HLD)
 
-- **6 product categories** — Laptops, Mobiles, TVs, Refrigerators, Smart Watches, Washing Machines — each with its own chat context (sessions never leak across categories).
-- **3 specialized agents**, routed per turn by a Supervisor:
-  - **Sales Agent** — pricing, EMI, offers, budget-driven recommendations
-  - **Technical Agent** — specs, comparisons ("compare these", "which has a better camera") over the products already retrieved, without re-querying
-  - **Booking Agent** — a deterministic state machine that disambiguates the product, collects name/address/phone/payment, and hands off to a mock payment page before confirming the order
-- **Hybrid RAG pipeline** — metadata filters (category / budget / rating) applied *before* retrieval, dense vector search (AstraDB) fused with BM25 via Reciprocal Rank Fusion, then reranked with a cross-encoder to a final top 4.
-- **Live-data fallback** — when the catalog can't answer, external product APIs (MobileAPI, TechSpecs) fill in, with a web price lookup via Tavily.
-
-## Tech stack
-
-| Layer | Technology |
-|---|---|
-| Frontend | [Astro](https://astro.build) (static output, vanilla JS islands), Tailwind CSS v4 |
-| Backend | [FastAPI](https://fastapi.tiangolo.com) |
-| Orchestration | [LangGraph](https://langchain-ai.github.io/langgraph/) (Supervisor + 3 agent nodes) |
-| LLM | [Groq](https://groq.com) — `llama-3.3-70b-versatile` via `langchain-groq` |
-| Ingestion | [LlamaIndex](https://www.llamaindex.ai) document pipeline |
-| Vector DB | [DataStax AstraDB](https://www.datastax.com/products/datastax-astra) (queried directly via `astrapy`) |
-| Embeddings | `sentence-transformers/all-MiniLM-L6-v2` (local CPU) |
-| Reranker | `cross-encoder/ms-marco-MiniLM-L-6-v2` (local CPU) |
-| Keyword search | `rank-bm25` |
-| Live product data | MobileAPI, TechSpecs (catalog fallback) |
-| Sessions | SQLite via SQLAlchemy |
-| Observability | LangSmith tracing (optional) |
-
-## Architecture
-
-### Multi-agent graph
-
-```
-START → Supervisor → (sales | technical | booking | clarify)
-             ↑              │
-             └── sub-agent ─┘   (Supervisor's second visit ends the turn)
+```mermaid
+flowchart TD
+    UI[Astro + Tailwind UI<br/>Gemini Dark Theme · SSE · Side-by-Side Cards] --> API[FastAPI Backend<br/>HttpOnly Session Cookie · Ownership · Rate Limit]
+    API --> IG[Input Guardrails<br/>Prompt Injection · Jailbreak · PII/Luhn · Scope]
+    IG -->|Blocked| SAFE[Safe Rejection]
+    IG -->|Allowed| CACHE[Redis Cache<br/>Revision-Keyed Retrieval · Session Response · Price TTL]
+    CACHE -->|Miss| ROUTE{Intent Router & Complexity}
+    ROUTE -->|Simple| SPEC[3 Specialist Agents<br/>Sales · Technical · Booking]
+    ROUTE -->|Complex / Multi-Step| GRAPH[LangGraph StateGraph<br/>Plan → Parallel Supervise → Evaluate → Replan]
+    SPEC --> TG[Tool Guardrails<br/>Allowlist · Write Block · Pydantic · Token Budget]
+    GRAPH --> TG
+    TG --> MCP[FastMCP Layer / Local Tools<br/>Product RAG · Market Quotes · Read-Only Order]
+    MCP --> RAG[Hybrid Corrective RAG<br/>AstraDB Dense + BM25 → RRF → Cross-Encoder Rerank]
+    SPEC --> OE[Online Evaluator<br/>Groundedness · Relevance · Budget · Never Retries Writes]
+    GRAPH --> OE
+    OE --> OG[Output Guardrails<br/>PII · Secrets · Unverified Order Claims]
+    OG --> DB[(PostgreSQL<br/>Sessions · Threads · HITL Approvals · Checkpoints)]
+    DB --> SSE[Validated SSE Stream → UI]
+    API -.-> OBS[Langfuse Distributed Tracing & /metrics]
 ```
 
-The Supervisor classifies intent with the LLM (keyword-match fallback if the call fails), extracts category/budget/rating filters from the message, and carries them forward in session state. A booking flow already in progress owns the next turn outright — replies like "the third one" can't be re-classified out of context.
+---
 
-### Retrieval pipeline
+## Key Capabilities
 
-```
-query
-  ↓  metadata filter (category / budget / rating) — applied BEFORE retrieval
-  ├─ Dense search (AstraDB, K=20)
-  └─ BM25 (pre-filtered in-memory corpus, K=20)
-  ↓  Reciprocal Rank Fusion (k=60)
-  ↓  Cross-encoder rerank → top 4
-```
+- **Multi-Category Hybrid & Corrective RAG (`backend/retrieval.py`, `backend/query.py`, `backend/context_builder.py`):**
+  - Dense vector search (**AstraDB**, `all-MiniLM-L6-v2`) + **BM25** sparse search → **Reciprocal Rank Fusion (RRF)** → **Cross-Encoder MiniLM** reranking.
+  - Deterministic query rewriting, multi-product comparison decomposition, bounded corrective retries (`max_retries=2`), and token-budgeted citations with indirect prompt-injection sanitization.
+  - Price-bracket catalog builder (`backend/catalog_builder.py`) supporting **6 categories** (Mobile, Laptop, TV, Smartwatch, Refrigerator, Washing Machine) with verified Flipkart URLs, highlights, and product thumbnails.
+- **3 Specialist Agents + Bounded LangGraph Orchestration (`backend/agents/shopping.py`, `backend/orchestration/graph.py`):**
+  - **Sales Agent** (discovery, budget-tier ranking, parallel live Flipkart quotes, offers & EMI), **Technical Agent** (specs & side-by-side comparisons), **Booking Agent** (read-only selection + HITL approval).
+  - **LangGraph `StateGraph`** (`plan → supervise → evaluate → replan → finish`) executes independent reads in parallel and falls back gracefully to catalog-only specs on live-quote unavailability.
+- **MCP Layer (`backend/mcp_server.py`, `backend/tools/mcp_client.py`):**
+  - Three `FastMCP` stdio servers (`product`, `market`, `order`) with dynamic tool discovery (`discover_tools`) and invocation (`MCP_ENABLED=true`). `order` MCP stays strictly read-only; mock order create/cancel writes require HITL approval with transactional idempotency.
+- **3-Layer Guardrails & HITL Safety (`backend/guardrails/`):**
+  - Input guard (injection, jailbreak, Luhn card/PAN/Aadhaar/email/phone PII redaction, out-of-scope with shopping-context protection), Tool guard (allowlists, unconditional write block, Pydantic schemas, `ExecutionBudget`), and Output guard (PII/secret/traceback/unverified-order checks).
+- **LLMOps & Observability (`backend/cache/`, `backend/llm_gateway/`, `backend/observability/`):**
+  - Revision-keyed Redis caching, fast (`openai/gpt-oss-20b`) vs capable (`openai/gpt-oss-120b`) model routing, exponential backoff retries, Groq → OpenAI automatic fallback, allowlisted **Langfuse** distributed tracing, and session-scoped `GET /metrics`.
+- **Online & Offline Evaluations (`evals/`):**
+  - Online groundedness/relevance/budget gate before streaming (`evals/online_evaluator.py`), **RAGAS-style** offline metrics (`evals/rag_evaluator.py`), **LLM-as-a-Judge** (`evals/judge.py`), **Agent Trajectory** eval (`evals/agent_evaluator.py`), and CI regression gate (`evals/regression.py`).
+- **Gemini-Inspired Astro UI (`frontend-astro/`):**
+  - Obsidian dark theme with sapphire aurora glow + light toggle, live **3 Specialist Agents** sidebar roster & per-message badges, Gemini orb searching animation, **Top 2 Side-by-Side Comparison** cards with product thumbnails, feature bullets, **`Buy on Flipkart ↗`** + **`Mock order`** CTAs, HITL approval cards, and live Telemetry drawer.
 
-Filters are pushed down into both search paths — never applied post-hoc over an unfiltered result set — so a "laptops under ₹50,000" query is scored only against laptops under ₹50,000.
+---
 
-## Local setup
+## Evaluation Baseline (`python -m evals.regression`)
 
-### Prerequisites
+| Suite | Metric | Baseline Threshold | Observed Score |
+| --- | --- | --- | --- |
+| **RAG Retrieval (38 queries)** | Recall@1 / Recall@3 / Recall@5 | 0.90 / 0.95 / 0.95 | **1.00 / 1.00 / 1.00** |
+| **RAG Retrieval** | MRR | 0.90 | **1.00** |
+| **RAG Retrieval** | Negative Rejection Rate | 0.95 | **1.00** |
+| **RAGAS Offline** | Faithfulness | 0.95 | **1.00** |
+| **RAGAS Offline** | Answer Relevance | 0.95 | **1.00** |
+| **RAGAS Offline** | Context Precision / Recall | — / 0.95 | **0.9216 / 1.00** |
+| **Agent Trajectory (16 scenarios)** | Routing / Constraints / Tool Guard | 0.95 / 0.95 / 1.00 | **1.00 / 1.00 / 1.00** |
+| **Backend Test Suite** | Unit & Integration Tests | 100% pass | **40 / 40 passing** |
 
-- Python 3.11+
-- Node.js 18+
-- A [DataStax AstraDB](https://astra.datastax.com) database and a [Groq](https://console.groq.com) API key
+---
 
-### 1. Clone
+## Quickstart
 
+### Option 1: Docker Compose (Recommended)
 ```bash
-git clone <repo-url>
-cd flipkart-rag-v2
+cp .env.example .env
+# Fill in GROQ_API_KEY (or OPENAI_API_KEY), ASTRA_DB_*, SERPAPI_API_KEY, and optional LANGFUSE_*
+docker compose up --build
 ```
+Open **`http://localhost:4321`**.
 
-### 2. Backend
+### Option 2: Local Development
+```powershell
+# 1. Start PostgreSQL & Redis (optional — SQLite works for local dev)
+docker compose up -d postgres redis
+Copy-Item .env.example .env
 
-Create `backend/.env`:
+# 2. Install Python dependencies & start FastAPI backend
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn backend.app:app --env-file .env --port 8001
 
-```env
-GROQ_API_KEY=
-ASTRA_DB_API_ENDPOINT=
-ASTRA_DB_APPLICATION_TOKEN=
-ASTRA_DB_KEYSPACE=
-ASTRA_DB_COLLECTION=
-
-# External catalog-fallback APIs
-MOBILE_API_KEY=
-TECHSPECS_API_ID=
-TECHSPECS_API_KEY=
-
-# LangSmith tracing (optional)
-LANGCHAIN_TRACING_V2=
-LANGCHAIN_API_KEY=
-LANGCHAIN_PROJECT=
-
-# CORS (comma-separated; defaults to http://localhost:4321 if unset)
-ALLOWED_ORIGINS=
-```
-
-Install and run:
-
-```bash
-cd backend
-pip install -r requirements.txt
-uvicorn app_v2:app --reload
-```
-
-The API starts on `http://localhost:8000`; heavy initialization (embeddings, BM25 corpus, graph compilation) happens in the background — poll `/ready` until it returns `{"ready": true}`.
-
-### 3. Frontend
-
-```bash
+# 3. Start Astro frontend (in a second terminal)
 cd frontend-astro
-npm install
-npm run dev
+npm ci
+npm run dev -- --host localhost --port 4321
 ```
 
-Opens on `http://localhost:4321`, pointed at `http://localhost:8000` by default (override with `PUBLIC_API_BASE_URL`).
+### Build / Refresh Multi-Category Catalog
+```powershell
+# Refresh all 6 categories (Phones, Laptops, TVs, Smartwatches, Refrigerators, Washing Machines) with thumbnails
+.\.venv\Scripts\python.exe -B -m backend.catalog_builder --all --max-per-query 12 --astra
+```
 
-## Known limitations
+### Run Tests & Regression Evals
+```powershell
+# Full backend suite (40 tests)
+.\.venv\Scripts\python.exe -B -m unittest discover -s backend -v
 
-- **TV category fallback is weak** — the external catalog APIs cover mobiles well but TV lookups often return thin or no data, so TV answers lean almost entirely on the ingested CSV catalog.
-- **Budget filters reset on product switch** — a budget range that contradicts the previous one is treated as a fresh filter context (by design, to avoid impossible min > max ranges), so earlier constraints don't carry over.
-- **MobileAPI occasionally returns 0 results on noisy queries** — long or heavily qualified product names can miss; the assistant falls back to catalog data when that happens.
+# Phase 9 CI regression suite (RAG + RAGAS + Agent Trajectories)
+.\.venv\Scripts\python.exe -B -m evals.regression
 
-## License
+# Frontend production build
+cd frontend-astro && npm run build
+```
 
-MIT
+---
+
+## Production Deployment Notes
+- **Frontend (Vercel):** Deploy `frontend-astro/` and set `BACKEND_PUBLIC_URL` for same-origin `/api` proxying (see `frontend-astro/vercel.mjs`).
+- **Backend (Render / Railway / Fly.io / Cloud Run):** Build from `Dockerfile`, attach managed PostgreSQL + Redis, set `SESSION_SECURE_COOKIE=true`, exact `BROWSER_ORIGIN`, and keep all API keys in host secret storage (never commit `.env`).

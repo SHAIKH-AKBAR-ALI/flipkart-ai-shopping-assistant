@@ -1,0 +1,231 @@
+[
+  {
+    "id": "q01",
+    "category": "exact_model",
+    "query": "Samsung Galaxy A55 5G 256 GB",
+    "expected_ids": ["MOBGYT2H76JPBMXB"]
+  },
+  {
+    "id": "q02",
+    "category": "exact_model",
+    "query": "Samsung Galaxy A55 128 GB",
+    "expected_ids": ["MOBGYT2HX4A4QAWW"]
+  },
+  {
+    "id": "q03",
+    "category": "exact_model",
+    "query": "Motorola Edge 60 Fusion 256 GB",
+    "expected_ids": ["MOBHN974NUGGH4FH"]
+  },
+  {
+    "id": "q04",
+    "category": "exact_model",
+    "query": "Motorola Edge 60 Fusion 128 GB",
+    "expected_ids": ["MOBHHD2KXMH9NCYG"]
+  },
+  {
+    "id": "q05",
+    "category": "exact_model",
+    "query": "realme P3 5G 128 GB",
+    "expected_ids": ["MOBHAYN57PEGJ98C"]
+  },
+  {
+    "id": "q06",
+    "category": "exact_model",
+    "query": "vivo T4 5G",
+    "expected_ids": ["MOBHATXZYSHYH6ZP", "MOBHNCRKFX4ZKXFF"]
+  },
+  {
+    "id": "q07",
+    "category": "exact_model",
+    "query": "OnePlus Nord CE4 128 GB",
+    "expected_ids": ["MOBGZN8YJ4KZ2KNH"]
+  },
+  {
+    "id": "q08",
+    "category": "exact_model",
+    "query": "OnePlus Nord CE4 256 GB",
+    "expected_ids": ["MOBGZZGY8FRH5Y7R"]
+  },
+  {
+    "id": "q09",
+    "category": "exact_model",
+    "query": "POCO X7 5G 256 GB",
+    "expected_ids": ["MOBH7YZ9NSDFC3EK"]
+  },
+  {
+    "id": "q10",
+    "category": "exact_model",
+    "query": "POCO X7 5G 128 GB",
+    "expected_ids": ["MOBH7YZ9GRVZTZYH"]
+  },
+  {
+    "id": "q11",
+    "category": "exact_model",
+    "query": "Samsung Galaxy M16 5G",
+    "expected_ids": ["MOBH9UYUHC2MYHMV"]
+  },
+  {
+    "id": "q12",
+    "category": "exact_model",
+    "query": "Samsung Galaxy A35 5G 256 GB",
+    "expected_ids": ["MOBGYT2HYAAHS3ZR"]
+  },
+  {
+    "id": "q13",
+    "category": "exact_model",
+    "query": "Samsung Galaxy A35 5G 128 GB",
+    "expected_ids": ["MOBGYT2HGFKNMSZQ"]
+  },
+  {
+    "id": "q14",
+    "category": "exact_model",
+    "query": "realme P1 5G",
+    "expected_ids": ["MOBGYQ6BXSENZRV3", "MOBGZ8R6YYU9YHFG"]
+  },
+  {
+    "id": "q15",
+    "category": "exact_model",
+    "query": "realme P1 Pro 5G 256 GB",
+    "expected_ids": ["MOBGZ8R6YYU9YHFG"]
+  },
+  {
+    "id": "q16",
+    "category": "exact_model",
+    "query": "Redmi Note 14 5G",
+    "expected_ids": ["MOBH78KTASEGS2CU"]
+  },
+  {
+    "id": "q17",
+    "category": "feature_spec",
+    "query": "OPPO K13 7000mAh 80W charger",
+    "expected_ids": ["MOBHB392YSQECZJG"]
+  },
+  {
+    "id": "q18",
+    "category": "exact_model",
+    "query": "POCO X6 Neo 5G",
+    "expected_ids": ["MOBH92ADHNYPEFDY"]
+  },
+  {
+    "id": "q19",
+    "category": "exact_model",
+    "query": "realme P3 Pro 5G",
+    "expected_ids": ["MOBH8VGVRDN7KGEY"]
+  },
+  {
+    "id": "q20",
+    "category": "exact_model",
+    "query": "vivo T4 Lite 5G",
+    "expected_ids": ["MOBHNCRKFX4ZKXFF"]
+  },
+  {
+    "id": "q21",
+    "category": "brand_filter",
+    "query": "Samsung 256 GB phone",
+    "expected_ids": ["MOBGYT2H76JPBMXB", "MOBGYT2HYAAHS3ZR"]
+  },
+  {
+    "id": "q22",
+    "category": "brand_filter",
+    "query": "POCO 256 GB mobile",
+    "expected_ids": ["MOBH7YZ9NSDFC3EK", "MOBH92ADHNYPEFDY"]
+  },
+  {
+    "id": "q23",
+    "category": "laptop_exact",
+    "query": "Apple Macbook Air M1 laptop",
+    "expected_ids": ["legacy-laptop-4697987c5723"]
+  },
+  {
+    "id": "q24",
+    "category": "laptop_feature",
+    "query": "Lenovo IdeaPad Gaming 3 Ryzen 5 laptop",
+    "expected_ids": ["legacy-laptop-60c52ebec396"]
+  },
+  {
+    "id": "q25",
+    "category": "laptop_feature",
+    "query": "Acer Aspire 7 16 GB RAM laptop",
+    "expected_ids": ["legacy-laptop-726727bae89b"]
+  },
+  {
+    "id": "q26",
+    "category": "laptop_exact",
+    "query": "HP 14s Core i3 512 GB laptop",
+    "expected_ids": ["legacy-laptop-7859ded20b95"]
+  },
+  {
+    "id": "q27",
+    "category": "laptop_exact",
+    "query": "HP 15s Core i5 12th Gen laptop",
+    "expected_ids": ["legacy-laptop-e4295e94c69f"]
+  },
+  {
+    "id": "q28",
+    "category": "laptop_exact",
+    "query": "ASUS VivoBook 15 Core i3 laptop",
+    "expected_ids": ["legacy-laptop-29a6ac186207"]
+  },
+  {
+    "id": "q29",
+    "category": "laptop_exact",
+    "query": "Dell Inspiron Core i3 laptop",
+    "expected_ids": ["legacy-laptop-7383cc3f32b6"]
+  },
+  {
+    "id": "q30",
+    "category": "laptop_exact",
+    "query": "realme Book Slim laptop",
+    "expected_ids": ["legacy-laptop-25b78521fd79"]
+  },
+  {
+    "id": "q31",
+    "category": "noisy_rewrite",
+    "query": "hey please can you suggest me a really good realme P3 Pro phone under 25000",
+    "expected_ids": ["MOBH8VGVRDN7KGEY"]
+  },
+  {
+    "id": "q32",
+    "category": "noisy_rewrite",
+    "query": "hello i want to buy the best OPPO K13 phone with 256 GB storage please",
+    "expected_ids": ["MOBHB392YSQECZJG"]
+  },
+  {
+    "id": "q33",
+    "category": "comparison_decompose",
+    "query": "Compare Samsung Galaxy A55 vs POCO X7",
+    "expected_ids": ["MOBGYT2H76JPBMXB", "MOBGYT2HX4A4QAWW", "MOBH7YZ9NSDFC3EK", "MOBH7YZ9GRVZTZYH"]
+  },
+  {
+    "id": "q34",
+    "category": "follow_up",
+    "query": "what about 256 GB version of it?",
+    "history": ["Show me Samsung Galaxy A55"],
+    "expected_ids": ["MOBGYT2H76JPBMXB"]
+  },
+  {
+    "id": "q35",
+    "category": "negative_out_of_catalog",
+    "query": "iPhone 16 Pro Max 256 GB",
+    "expected_ids": []
+  },
+  {
+    "id": "q36",
+    "category": "negative_out_of_catalog",
+    "query": "Google Pixel 9 Pro phone",
+    "expected_ids": []
+  },
+  {
+    "id": "q37",
+    "category": "negative_out_of_catalog",
+    "query": "Samsung Galaxy S24 Ultra 5G",
+    "expected_ids": []
+  },
+  {
+    "id": "q38",
+    "category": "negative_out_of_catalog",
+    "query": "Sony Bravia 55 inch OLED TV",
+    "expected_ids": []
+  }
+]

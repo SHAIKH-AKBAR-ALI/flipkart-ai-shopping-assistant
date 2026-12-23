@@ -3,41 +3,265 @@
 @theme {
   --font-display: "Fraunces", "Georgia", serif;
   --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-cream: #faf6ef;
-  --color-cream-dark: #f2ebdd;
-  --color-paper: #fffdf9;
-  --color-ink: #2b2521;
-  --color-ink-soft: #6b6055;
-  --color-border-soft: #e7ddcb;
-  --color-coral: #c96f4a;
-  --color-coral-dark: #a8562f;
-  --color-coral-soft: #f3e1d6;
-  --color-sage: #7c8a6e;
+  /* Light mode — clean daylight slate & sapphire */
+  --color-cream: #f7f8fc;
+  --color-cream-dark: #edf0f7;
+  --color-paper: #ffffff;
+  --color-ink: #16181f;
+  --color-ink-soft: #5a6072;
+  --color-border-soft: #dde2ee;
+  --color-coral: #3b6ef5;
+  --color-coral-dark: #2855d6;
+  --color-coral-soft: #e6eeff;
+  --color-sage: #15803d;
+  --color-sage-soft: #dcfce7;
+  --color-amber: #b45309;
+  --color-amber-soft: #fef3c7;
 }
 
-/* Dark mode re-themes the same tokens in place (Tailwind utilities reference
-   these as CSS vars), so component markup needs zero dark: variants. */
+/* Gemini-inspired obsidian midnight + sapphire/indigo aura */
 :root.dark {
-  --color-cream: #1b1815;
-  --color-cream-dark: #141210;
-  --color-paper: #24201b;
-  --color-ink: #f0e9dc;
-  --color-ink-soft: #b3a695;
-  --color-border-soft: #3a332a;
-  --color-coral: #e08a5f;
-  --color-coral-dark: #f0a67d;
-  --color-coral-soft: #3d2b1f;
-  --color-sage: #9cae8a;
+  --color-cream: #131316;
+  --color-cream-dark: #1a1b21;
+  --color-paper: #1e2028;
+  --color-ink: #eceff6;
+  --color-ink-soft: #9aa2b6;
+  --color-border-soft: #2e3240;
+  --color-coral: #6b9cff;
+  --color-coral-dark: #8fb4ff;
+  --color-coral-soft: #1e2a45;
+  --color-sage: #5eead4;
+  --color-sage-soft: #132e2c;
+  --color-amber: #fbbf24;
+  --color-amber-soft: #2f2614;
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
   background-color: var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-body);
-  transition: background-color 150ms ease, color 150ms ease;
+  transition: background-color 260ms ease, color 260ms ease;
 }
 
 ::selection {
   background-color: var(--color-coral-soft);
+}
+
+/* --- Keyframes (GPU-accelerated transforms & opacity only) --- */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.95) translateY(5px); }
+  70% { opacity: 1; transform: scale(1.01) translateY(0); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -12px, 0) scale(1.06); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  70% { transform: scale(1.7); opacity: 0; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+@keyframes gemini-orb-pulse {
+  0%, 100% { transform: scale(0.72); opacity: 0.45; }
+  50% { transform: scale(1.18); opacity: 1; }
+}
+
+@keyframes text-shimmer {
+  0% { background-position: 200% 50%; }
+  100% { background-position: -200% 50%; }
+}
+
+@keyframes shimmer-sweep {
+  from { transform: translateX(-120%) skewX(-18deg); }
+  to { transform: translateX(220%) skewX(-18deg); }
+}
+
+@keyframes spin-once {
+  from { transform: rotate(0deg) scale(0.9); }
+  to { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes stream-fade {
+  from { opacity: 0; transform: translateY(8px); filter: blur(2px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.anim-rise { animation: rise-in 340ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-pop { animation: pop-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-float { animation: float-slow 9s ease-in-out infinite; }
+.anim-spin-once { animation: spin-once 360ms cubic-bezier(0.22, 1, 0.36, 1); }
+.stream-reveal { animation: stream-fade 380ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Staggered welcome cards & product comparison cards */
+.stagger-item { animation: rise-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.stagger-item:nth-child(2) { animation-delay: 90ms; }
+.stagger-item:nth-child(3) { animation-delay: 180ms; }
+.stagger-item:nth-child(4) { animation-delay: 260ms; }
+
+/* Design Spell: Gemini ambient indigo/sapphire aurora behind main canvas */
+.ambient-orb {
+  background: radial-gradient(
+    ellipse 70% 60% at 50% 42%,
+    color-mix(in srgb, #3b6ef5 28%, transparent) 0%,
+    color-mix(in srgb, #7c3aed 14%, transparent) 42%,
+    transparent 74%
+  );
+  filter: blur(52px);
+  pointer-events: none;
+}
+
+/* Design Spell: Gemini "Searching the web" 3-orb glowing loader */
+.gemini-orb-loader {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.gemini-orb {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #60a5fa, #818cf8, #c084fc);
+  box-shadow: 0 0 10px color-mix(in srgb, #60a5fa 75%, transparent);
+  animation: gemini-orb-pulse 1.25s ease-in-out infinite;
+}
+.gemini-orb:nth-child(2) { animation-delay: 180ms; }
+.gemini-orb:nth-child(3) { animation-delay: 360ms; }
+
+/* Design Spell: shimmering gradient status text */
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    var(--color-ink-soft) 0%,
+    var(--color-ink) 38%,
+    #7aa2ff 52%,
+    var(--color-ink-soft) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shimmer 2.4s linear infinite;
+}
+
+/* Design Spell: tactile shine sweep on primary CTA */
+.btn-spell {
+  position: relative;
+  overflow: hidden;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, box-shadow 180ms ease;
+}
+.btn-spell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+.btn-spell:hover:not(:disabled)::after {
+  animation: shimmer-sweep 680ms ease-out;
+}
+.btn-spell:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Design Spell: cursor-reactive card spotlight */
+.card-spell {
+  position: relative;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 240ms ease;
+}
+.card-spell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--color-coral) 16%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+.card-spell:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--color-coral) 75%, transparent);
+  box-shadow: 0 14px 32px -18px color-mix(in srgb, #3b6ef5 45%, transparent);
+}
+.card-spell:hover::before {
+  opacity: 1;
+}
+
+/* Product image thumbnail hover micro-interaction */
+.product-thumb {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+}
+.card-spell:hover .product-thumb {
+  transform: scale(1.045);
+}
+
+/* Live status beacon */
+.beacon {
+  position: relative;
+  display: inline-flex;
+  width: 8px;
+  height: 8px;
+}
+.beacon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: currentColor;
+  animation: pulse-ring 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.beacon::after {
+  content: "";
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background-color: currentColor;
+}
+
+/* Subtle custom scrollbars */
+.soft-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-soft) transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-coral);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
