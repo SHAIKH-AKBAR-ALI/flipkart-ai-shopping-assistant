@@ -412,3 +412,31 @@ Commands:
 1. Online evaluator, offline evals (RAGAS/trajectory), aur Langfuse observability mein kya difference hai?
 2. `evaluate_online()` booking/write actions par `should_retry=False` kyun enforce karta hai?
 3. `judge.py` mein LLM-as-a-Judge ka score deterministic safety/grounding check se capped (`min(...)`) kyun rakha gaya hai?
+
+
+## End-of-Day Checkpoint · 23 Dec 2026 (6-Category Catalog, Gemini UI, Langfuse Live, Phase 9 & GitHub Release)
+
+### Aaj kya complete & verify hua
+1. **Multi-Category Price-Bracket Catalog (`backend/catalog_builder.py`):**
+   - **296 verified Flipkart products** across all 6 categories (`Mobile: 118`, `Laptop: 74`, `TV: 25`, `Smartwatch: 26`, `Refrigerator: 27`, `Washing Machine: 26`) published to AstraDB revision `6b7650ef09e5...`, with **216 Flipkart product thumbnails** and clean bullet highlights.
+   - Schema upgraded so `ram_gb`, `storage_gb`, and `image` are optional for non-memory categories.
+2. **Production Bugs Found & Fixed During Live E2E Testing:**
+   - **Groq fast model 404:** Replaced deprecated `llama-3.1-8b-instant` with active `openai/gpt-oss-20b`.
+   - **LLM clarification loop & category mismatch:** Updated `shopping.py` prompt + deterministic tool fallback, and added `normalize_category` + `normalize_brand` validators in `product_tools.py`.
+   - **AstraDB `$in` 100-item limit:** Updated `retrieval.py` to use revision-scoped vector search + Python post-filter when `len(eligible) > 100`.
+   - **Budget-tier ranking & parallel quotes:** Prioritized valid Flipkart PIDs closest to user budget in `product_tools.py` and parallelized `validate_budget()` via `ThreadPoolExecutor` in `ingestion.py`.
+   - **Technical Agent year hallucination:** Prevented LLM from appending guessed years (like `"2023"`) on `"latest"` comparisons (`macbook pro latest vs macbook air` → real M4 Pro & M5 2026 Air).
+   - **LangGraph replan edge:** Fixed `graph.py` conditional edge so `unavailable` quotes trigger catalog-only reflection fallback.
+3. **Gemini-Inspired Astro UI Upgrade (`frontend-astro/`):**
+   - Obsidian dark theme + indigo/sapphire aurora glow (`global.css`, `Layout.astro`), Gemini 3-orb searching animation + shimmering stage text, **3 Specialist Agents** sidebar roster with live active highlight + per-message badges, **Top 2 Side-by-Side Comparison** cards with product thumbnails, feature bullets, **`Buy on Flipkart ↗`** primary CTA + **`Mock order`** secondary CTA, and collapsible extra matches (`astro build` passed, 0 errors).
+4. **Langfuse Cloud Live + Phase 9 Complete:**
+   - `Langfuse.auth_check() == True` on `https://cloud.langfuse.com` with live `v3.chat` trace pushed.
+   - Online evaluator, RAGAS offline metrics, LLM-as-a-Judge, Agent trajectory eval, and CI regression runner (`evals/regression.py`) all passing; **`40 / 40`** backend tests passing.
+5. **Phase 10 Docker / CI / GitHub Push:**
+   - Hardened `.gitignore`, added `.github/workflows/ci.yml`, updated `Dockerfile` (`evals/`), and wrote interview-ready `README.md`.
+   - Archived V2 cleanly to `v2-archive` branch + `v2.0` tag and pushed V3 to `origin/main` (`85d3976`) with **0 secrets leaked**.
+
+### Next session resume plan
+1. Check GitHub Actions CI run on `main` (green verification).
+2. **Phase 10 Cloud Deployment:** Deploy FastAPI backend (Render/Railway/Cloud Run + managed Postgres & Redis) + Astro frontend on Vercel (`BACKEND_PUBLIC_URL`, `SESSION_SECURE_COOKIE=true`, exact `BROWSER_ORIGIN`).
+3. **Learning Check Sign-offs:** Quick interview Q&A pass across Phases 1–10 so the 52-topic progress tracker in [IMPLEMENTATION_ROADMAP.md](IMPLEMENTATION_ROADMAP.md) can be marked complete.

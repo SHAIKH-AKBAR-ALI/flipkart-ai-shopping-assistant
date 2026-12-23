@@ -2,7 +2,7 @@
 
 **Autonomous Multi-Agent System with Advanced RAG & LLMOps**
 
-> **Status:** Phases 1–9 core implementation, backend tests (`40/40` passing), Phase 9 CI regression evals (RAGAS Faithfulness `1.0`, Context Precision `0.9216`, Agent Trajectory `1.0`), Langfuse Cloud live tracing (`auth_check: True`), 6-category 296-product AstraDB catalog (216 with thumbnails), aur Gemini-styled Astro UI complete. Next: Learning checks & **Phase 10 (Production: Docker, CI/CD, Deployment)**.
+> **Status (23 Dec 2026 EOD):** Phases 1–9 + Phase 10 Docker/CI/README complete, `40/40` backend tests passing, Phase 9 CI regression evals passing (RAGAS Faithfulness `1.0`, Context Precision `0.9216`, Agent Trajectory `1.0`), Langfuse Cloud live tracing verified (`auth_check: True`), 6-category 296-product AstraDB catalog (216 with Flipkart thumbnails), Gemini-styled Astro UI (3 Specialist Agents roster + live active badges + Top 2 Side-by-Side Comparison + `Buy on Flipkart ↗`), aur GitHub `main` cleanly pushed (`85d3976`, V2 archived on `v2-archive` / `v2.0`). Next session: **Cloud deployment (Backend + Vercel)** + **Learning checks** to update topic tracker.
 > **Final objective:** Shopping chatbot nahi, ek reliable, observable, evaluated, secure aur autonomous GenAI application banana seekhna hai.
 
 ---
@@ -625,18 +625,20 @@ Next suggested task (wait for my direction):
 
 **Goal:** Poore system ko containerize karke deploy karna.
 
+**Current progress:** Backend & frontend Dockerfiles (`Dockerfile`, `frontend-astro/Dockerfile`, `compose.yaml`), complete `.env.example`, hardened `.gitignore`, GitHub Actions CI (`.github/workflows/ci.yml`), aur interview-ready `README.md` complete aur GitHub `main` par push ho chuke hain (`85d3976`, V2 archived on `v2-archive` & `v2.0`). Cloud deployment (backend host + Vercel frontend) aur hosted HTTPS/CORS/cookie verification next session ke liye pending hain.
+
 **Topics (0/3)**
 - [ ] Docker
 - [ ] CI/CD
 - [ ] Cloud deployment
 
 **Tasks**
-- [ ] Backend `Dockerfile`, `docker-compose.yml` (backend, PostgreSQL, Redis, MCP servers)
-- [ ] `.env.example` complete
-- [ ] GitHub Actions: lint, tests, regression evals, Docker build
+- [x] Backend `Dockerfile` (includes `backend/` + `evals/`), `frontend-astro/Dockerfile`, `compose.yaml` (backend, PostgreSQL, Redis, frontend)
+- [x] `.env.example` complete & `.gitignore` hardened (zero secrets pushed)
+- [x] GitHub Actions (`.github/workflows/ci.yml`): 40 backend tests, Phase 9 regression evals, Astro build, Docker build check
 - [ ] Backend cloud hosting, frontend Vercel par
 - [ ] Production env secrets, explicit CORS, cookie settings (HttpOnly, Secure, appropriate SameSite), CSRF protection and real hosting integration test
-- [ ] README: architecture diagram, setup steps, eval results, demo GIF/video
+- [x] README: architecture diagram, setup steps, eval results, deployment notes (demo GIF/video optional)
 
 **Exit criteria**
 - Live URL par full flow chalta hai
